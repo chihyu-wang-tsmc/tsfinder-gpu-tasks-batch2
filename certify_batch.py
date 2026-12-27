@@ -679,7 +679,7 @@ def attempt(job, out):
         return (run_ends if job["name"].endswith("_ends") else run_candidate)(job, report)
     except Exception as exc:
         traceback.print_exc()                   # on the screen only: it shows the paths of this machine
-        # One line, and without the paths of this machine: it goes into the files that are sent back.
+        # One line, and without the paths of this machine: check_results.py shows it, and that screen is passed on.
         error = re.sub(r"[^\s'\"]*[/\\][^\s'\"]*", "…", " ".join(f"{type(exc).__name__}: {exc}".split()))[:300]
         report.keep(error=error)
         report.note(f"=== {job['name']} 中途出錯，先跳過：{error} ===")
