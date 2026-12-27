@@ -1,0 +1,132 @@
+{
+ "_comment": "Ten reactions of the family tsfinder works on (two bonds break, two form, four atoms in one ring), chosen from Reaction-QM (Zenodo 18551029, CC BY 4.0) on 2026-12-27. Atom maps are the data set's; stereo marks were removed.",
+ "level_of_theory": "wb97x + d3bj / 6-311+g(d,p)",
+ "reactions": {
+  "qm01": {
+   "atoms": 28,
+   "mechanism": "Si-C + O-H -> C-H + O-Si",
+   "source": "Reaction-QM RXN_0000074679, forward",
+   "smiles": "[C:1]([N:2]([C:3]([H:15])([H:16])[H:17])[H:14])([Si:6]([N:7]([Si:8]([H:23])([H:24])[H:25])[H:22])([O:9][C:10]([H:26])([H:27])[H:28])[H:21])([H:12])[H:13].[C:4]([O:5][H:11])([H:18])([H:19])[H:20]>>[C:1]([N:2]([C:3]([H:15])([H:16])[H:17])[H:14])([H:11])([H:12])[H:13].[C:4]([O:5][Si:6]([N:7]([Si:8]([H:23])([H:24])[H:25])[H:22])([O:9][C:10]([H:26])([H:27])[H:28])[H:21])([H:18])([H:19])[H:20]",
+   "published": {
+    "id": "RXN_0000074679",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 1.76,
+    "reaction_eV": -1.12
+   }
+  },
+  "qm02": {
+   "atoms": 26,
+   "mechanism": "Si-C + O-H -> C-H + O-Si",
+   "source": "Reaction-QM RXN_0000022848, forward",
+   "smiles": "[C:1](=[C:2](/[Si:3]([H:13])([H:14])[H:15])[Si:4]([H:16])([H:17])[H:18])(\\[H:11])[H:12].[C:5](=[C:6](/[C:7]([O:8][H:23])(/[C:9](=[C:10](/[H:25])[H:26])[H:24])[H:22])[H:21])(\\[H:19])[H:20]>>[C:1](=[C:2](\\[Si:4]([H:16])([H:17])[H:18])[H:23])(\\[H:11])[H:12].[Si:3]([O:8][C:7](/[C:6](=[C:5](\\[H:19])[H:20])[H:21])(/[C:9](=[C:10](\\[H:25])[H:26])[H:24])[H:22])([H:13])([H:14])[H:15]",
+   "published": {
+    "id": "RXN_0000022848",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 1.77,
+    "reaction_eV": -0.67
+   }
+  },
+  "qm03": {
+   "atoms": 22,
+   "mechanism": "Si-C + O-H -> C-H + O-Si",
+   "source": "Reaction-QM RXN_0000102561, reverse",
+   "smiles": "[C:1]([N:2]([C:3]1([H:15])[C:4]([H:16])([H:17])[C:5]1([H:18])[H:19])[H:14])([Si:8]([C:7]#[N:6])([O:10][H:22])[H:20])([H:12])[H:13].[O:9]([H:11])[H:21]>>[C:1]([N:2]([C:3]1([H:15])[C:4]([H:16])([H:17])[C:5]1([H:18])[H:19])[H:14])([H:11])([H:12])[H:13].[N:6]#[C:7][Si:8]([O:9][H:21])([O:10][H:22])[H:20]",
+   "published": {
+    "id": "RXN_0000102561",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 1.56,
+    "reaction_eV": -1.07
+   }
+  },
+  "qm04": {
+   "atoms": 21,
+   "mechanism": "Si-C + O-H -> C-H + O-Si",
+   "source": "Reaction-QM RXN_0000156066, forward",
+   "smiles": "[C:1]([C:2]([C:3]([H:15])([H:16])[H:17])([C:4]([O:5][H:19])([Si:6]([Cl:7])([Cl:8])[Cl:9])[H:18])[H:14])([H:11])([H:12])[H:13].[O:10]([H:20])[H:21]>>[C:1]([C:2]([C:3]([H:15])([H:16])[H:17])([C:4]([O:5][H:19])([H:18])[H:20])[H:14])([H:11])([H:12])[H:13].[Si:6]([Cl:7])([Cl:8])([Cl:9])[O:10][H:21]",
+   "published": {
+    "id": "RXN_0000156066",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 2.22,
+    "reaction_eV": -1.03
+   }
+  },
+  "qm05": {
+   "atoms": 26,
+   "mechanism": "Si-Cl + O-H -> Cl-H + O-Si",
+   "source": "Reaction-QM RXN_0000074763, reverse",
+   "smiles": "[C:1]([C:2]([O:3][Si:4]([C:5]([H:16])([H:17])[H:18])([C:6]([H:19])([H:20])[H:21])[Cl:7])([H:14])[H:15])([H:11])([H:12])[H:13].[N:8]([C:9]([O:10][H:26])([H:24])[H:25])([H:22])[H:23]>>[C:1]([C:2]([O:3][Si:4]([C:5]([H:16])([H:17])[H:18])([C:6]([H:19])([H:20])[H:21])[O:10][C:9]([N:8]([H:22])[H:23])([H:24])[H:25])([H:14])[H:15])([H:11])([H:12])[H:13].[Cl:7][H:26]",
+   "published": {
+    "id": "RXN_0000074763",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 0.77,
+    "reaction_eV": 0.16
+   }
+  },
+  "qm06": {
+   "atoms": 26,
+   "mechanism": "Si-Cl + O-H -> Cl-H + O-Si",
+   "source": "Reaction-QM RXN_0000077376, reverse",
+   "smiles": "[C:1]([C:2]([Si:3]([C:4]([H:16])([H:17])[H:18])([Cl:5])[Si:6]([C:7]([H:19])([H:20])[H:21])([C:8]([H:22])([H:23])[H:24])[Cl:9])([H:14])[H:15])([H:11])([H:12])[H:13].[O:10]([H:25])[H:26]>>[C:1]([C:2]([Si:3]([C:4]([H:16])([H:17])[H:18])([Cl:5])[Si:6]([C:7]([H:19])([H:20])[H:21])([C:8]([H:22])([H:23])[H:24])[O:10][H:26])([H:14])[H:15])([H:11])([H:12])[H:13].[Cl:9][H:25]",
+   "published": {
+    "id": "RXN_0000077376",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 0.87,
+    "reaction_eV": 0.3
+   }
+  },
+  "qm07": {
+   "atoms": 22,
+   "mechanism": "Si-Cl + O-H -> Cl-H + O-Si",
+   "source": "Reaction-QM RXN_0000011480, forward",
+   "smiles": "[C:1]([C:2]([C:3]([O:4][Si:5]([Cl:6])([Cl:7])[O:8][C:9]([H:18])([H:19])[H:20])([H:16])[H:17])([H:14])[H:15])([H:11])([H:12])[H:13].[O:10]([H:21])[H:22]>>[C:1]([C:2]([C:3]([O:4][Si:5]([Cl:7])([O:8][C:9]([H:18])([H:19])[H:20])[O:10][H:22])([H:16])[H:17])([H:14])[H:15])([H:11])([H:12])[H:13].[Cl:6][H:21]",
+   "published": {
+    "id": "RXN_0000011480",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 0.76,
+    "reaction_eV": -0.07
+   }
+  },
+  "qm08": {
+   "atoms": 22,
+   "mechanism": "Si-N + O-H -> N-H + O-Si",
+   "source": "Reaction-QM RXN_0000064584, reverse",
+   "smiles": "[C:1]([O:2][H:21])([H:9])([H:10])[H:11].[Si:3]1([C:4]([H:12])([H:13])[H:14])([N:5]([H:15])[H:16])[C:6]([H:17])([H:18])[C:7]([H:19])([H:20])[N:8]1[H:22]>>[C:1]([O:2][Si:3]([C:4]([H:12])([H:13])[H:14])([N:5]([H:15])[H:16])[C:6]([C:7]([N:8]([H:21])[H:22])([H:19])[H:20])([H:17])[H:18])([H:9])([H:10])[H:11]",
+   "published": {
+    "id": "RXN_0000064584",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 0.55,
+    "reaction_eV": -1.47
+   }
+  },
+  "qm09": {
+   "atoms": 21,
+   "mechanism": "Si-N + O-H -> N-H + O-Si",
+   "source": "Reaction-QM RXN_0000138184, forward",
+   "smiles": "[N:1]([C:2]([N:3]([N:4]([Si:7]([C:6]([O:5][H:16])([H:17])[H:18])([H:19])[H:20])[H:15])[H:13])([H:11])[H:12])([H:9])[H:10].[O:8]([H:14])[H:21]>>[N:1]([C:2]([N:3]([N:4]([H:14])[H:15])[H:13])([H:11])[H:12])([H:9])[H:10].[O:5]([C:6]([Si:7]([O:8][H:21])([H:19])[H:20])([H:17])[H:18])[H:16]",
+   "published": {
+    "id": "RXN_0000138184",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 0.86,
+    "reaction_eV": -0.44
+   }
+  },
+  "qm10": {
+   "atoms": 17,
+   "mechanism": "Si-N + O-H -> N-H + O-Si",
+   "source": "Reaction-QM RXN_0000034478, forward",
+   "smiles": "[C:1]1([H:8])([H:9])[C:2]([H:10])([H:11])[O:3][Si:4]([H:12])([H:13])[N:5]([H:14])[N:6]1[H:15].[O:7]([H:16])[H:17]>>[C:1]([C:2]([O:3][Si:4]([O:7][H:17])([H:12])[H:13])([H:10])[H:11])([N:6]([N:5]([H:14])[H:16])[H:15])([H:8])[H:9]",
+   "published": {
+    "id": "RXN_0000034478",
+    "level": "B3LYP-D3/TZVP",
+    "barrier_eV": 0.54,
+    "reaction_eV": -0.84
+   },
+   "known": {
+    "reaction_eV": -1.02,
+    "binding_eV": {
+     "reactant": -0.3419
+    }
+   }
+  }
+ }
+}
