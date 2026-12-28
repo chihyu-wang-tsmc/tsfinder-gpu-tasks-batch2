@@ -161,6 +161,8 @@ uv run --extra gpu --extra embed python ../tsfinder-gpu-tasks-batch2/check_resul
 uv run --extra gpu --extra embed python ../tsfinder-gpu-tasks-batch2/check_results.py qm10
 ```
 
+細節裡，多出來的虛頻有兩個數字。兩個都沒有算錯，是同一份曲率的兩種換算：前面的數字照專案的算法，先扣掉整個分子的平移和轉動，再乘上原子質量；括號裡的先乘上原子質量再扣，PySCF 內建的振動分析（`harmonic_analysis`）就是這樣算的。虛頻的個數不受影響。
+
 ## 這 10 個反應怎麼挑的
 
 來源是公開資料 [Reaction-QM](https://doi.org/10.5281/zenodo.18551029)，作者是 Kyunghoon Lee 等人，授權是 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。反應式、公開的能障和過渡態都取自這份資料，過渡態的結構我們再用模型精修過。199,890 個反應一層一層篩：
