@@ -284,13 +284,25 @@ def walk(pes, x, note, most=12, flat=0.004, near=0.03, damp=0.02, trust=0.30):
     return best[1], step
 
 
-def look(pes, job, x, note):
-    """The Hessian at x: how many imaginary modes, how far from the top, and the way down on either side."""
+def frequencies(H, x, symbols):
+    """All vibrations in cm^-1, imaginary ones as negative numbers. Mass-weighted, without translation and rotation."""
     from ase.data import atomic_masses, atomic_numbers
 
+    from tsfind.geometry import EV
+
+    mass = np.array([atomic_masses[atomic_numbers[s]] for s in symbols])
+    p, m = np.asarray(x, float).reshape(-1, 3), np.repeat(mass, 3) ** 0.5
+    p = p - mass @ p / mass.sum()
+    whole = np.array([np.tile(e, len(p)) for e in np.eye(3)] + [np.cross(e, p).reshape(-1) for e in np.eye(3)])
+    rest = np.linalg.svd((whole * m).T)[0][:, 6:]
+    w = np.linalg.eigvalsh(rest.T @ (H * EV / np.outer(m, m)) @ rest)
+    return np.sign(w) * CM * np.sqrt(np.abs(w))
+
+
+def look(pes, job, x, note):
+    """The Hessian at x: how many imaginary modes, how far from the top, and the way down on either side."""
     from atomistic_foundation.saddle.refine import _projected_modes
     from tsfind import certify as C
-    from tsfind.geometry import EV
 
     symbols, H = job["rx"].symbols, pes.hessian(x)
     cert, g = C.classify(pes, x, job["rx"], log=note), pes.gradient(x)      # the program's count, on this Hessian
@@ -298,9 +310,7 @@ def look(pes, job, x, note):
     v = Q @ V[:, 0]                             # the direction tsfind.certify.irc displaces along
     v /= np.linalg.norm(v)
     slope = float(g @ v)
-    m = np.repeat([atomic_masses[atomic_numbers[s]] for s in symbols], 3) ** -0.5
-    mw = _projected_modes((H * EV) * np.outer(m, m), x)[0]
-    cm = np.sign(mw) * CM * np.sqrt(np.abs(mw))
+    cm = frequencies(H, x, symbols)
     q = dict(E_Ha=cert.energy, **above(job, cert.energy), fmax=largest_force(g),
              n_negative=int(cert.n_negative), lowest_cm=cm[:8].tolist(), lowest_Ha_A2=lam[:8].tolist(),
              distance_from_top_A=-slope / float(lam[0]), bonds=dict(zip(job["labels"], lengths(job, x))), x=x.tolist())

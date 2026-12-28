@@ -161,7 +161,7 @@ uv run --extra gpu --extra embed python ../tsfinder-gpu-tasks-batch2/check_resul
 uv run --extra gpu --extra embed python ../tsfinder-gpu-tasks-batch2/check_results.py qm10
 ```
 
-細節裡，多出來的虛頻有兩個數字。兩個都沒有算錯，是同一份曲率的兩種換算：前面的數字照專案的算法，先扣掉整個分子的平移和轉動，再乘上原子質量；括號裡的先乘上原子質量再扣，PySCF 內建的振動分析（`harmonic_analysis`）就是這樣算的。虛頻的個數不受影響。
+頻率用標準的換算，和 PySCF 內建的振動分析（`harmonic_analysis`）、[Gaussian](https://gaussian.com/vib) 一樣。第一批的腳本照專案的舊算法，小了大約 1%，這裡已經改正。
 
 ## 這 10 個反應怎麼挑的
 

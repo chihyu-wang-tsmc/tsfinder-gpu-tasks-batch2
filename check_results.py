@@ -66,9 +66,7 @@ def modes(symbols, x, H):
     """(curvatures in Ha/A^2, frequencies in cm^-1, share of every atom in each mode), lowest first.
 
     The motion of the molecule as a whole is taken out: of the plain Hessian for the curvatures, which decide what
-    counts as imaginary, and of the mass-weighted one for the frequencies, as PySCF's harmonic_analysis does.
-    certify_batch.py, like the project's records, takes the plain motion out of both, so its strong frequencies are a
-    few percent smaller; the count is the same. The details of a candidate show both numbers.
+    counts as imaginary, and of the mass-weighted one for the frequencies, as Gaussian and PySCF's harmonic_analysis do.
     """
     m, p, H = np.array([MASS[s] for s in symbols]), np.asarray(x, float).reshape(-1, 3), (H + H.T) / 2
 
@@ -284,7 +282,7 @@ def details(c):
                   + "  ".join(f"{bond} {d:.3f}" for bond, d in t["bonds"].items()))
     a = again(c) if c.done else None
     for k in range(1, a["n"] if a else 0):
-        print(f"  多出來的 {c.ts['lowest_cm'][k]:.0f}（用 PySCF 內建的換算是 {a['cm'][k]:.0f}）：{movers(c, a['share'][:, k])}")
+        print(f"  多出來的 {a['cm'][k]:.0f}：{movers(c, a['share'][:, k])}")
     for name, s in c.sides.items():
         end = s["last"]
         print(f"  {name} 走 {end['step']} 步，比過渡態低 {-end['eV_vs_TS']:.3f} eV，受力 {end['fmax']:.5f}，{side(end['bonds'])}  "
